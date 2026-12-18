@@ -1,14 +1,27 @@
 import Region from "./Region";
+import destinos from "../datos/destinos.json";
 
-const regiones = [
-    { id: 1, nombre: "Ruta de las Flores", descripcion: "Pueblos montanas y mas" },
-    { id: 2, nombre: "Santa Ana y Lago de Coatepeque", descripcion: "Pueblos montanas y mas" },
-    { id: 3, nombre: "Region 3", descripcion: "Pueblos montanas y mas" },
-    { id: 4, nombre: "Region 4", descripcion: "Pueblos montanas y mas" },
-    { id: 5, nombre: "Region 5", descripcion: "Pueblos montanas y mas" },
-    { id: 6, nombre: "Region 6", descripcion: "Pueblos montanas y mas" },
-    { id: 7, nombre: "Region 7", descripcion: "Pueblos montanas y mas" }
-];
+const regiones = [];
+
+for (const destino of destinos) {
+    const existente = regiones.find((region) => region.nombre === destino.region);
+    if (existente) {
+        existente.nombres.push(destino.nombre);
+    } else {
+        regiones.push({
+            id: regiones.length + 1,
+            nombre: destino.region,
+            nombres: [destino.nombre]
+        });
+    }
+}
+
+for (const region of regiones) {
+    const visibles = region.nombres.slice(0, 1).join(", ");
+    region.descripcion = region.nombres.length > 1
+        ? `${visibles} ...clic para ver más`
+        : visibles;
+}
 function Regiones({ onElegirRegion }) {
     return (
         <section className="seccion">
